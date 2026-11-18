@@ -7,8 +7,8 @@
    con el mensaje listo y el usuario elige el contacto. */
 const WHATSAPP_NUMERO = "";
 
-/* PENDIENTE (Kata confirma): URL exacta del perfil de LinkedIn. */
-const LINKEDIN_URL = "https://www.linkedin.com/";
+/* URL del perfil de LinkedIn. */
+const LINKEDIN_URL = "https://www.linkedin.com/in/alejandro-loaiza/";
 
 const MENSAJES_WA = {
   general: "Hola Sr. Loaiza, quiero agendar una conversación.",
