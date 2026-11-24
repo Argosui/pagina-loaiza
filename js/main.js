@@ -2,10 +2,8 @@
    LOAIZA · Estratega Hotelero — comportamiento del sitio
    ========================================================= */
 
-/* PENDIENTE (Kata confirma): número de WhatsApp con código de país, solo dígitos.
-   Ejemplo México: "5215512345678". Mientras esté vacío, los botones abren WhatsApp
-   con el mensaje listo y el usuario elige el contacto. */
-const WHATSAPP_NUMERO = "";
+/* Número de WhatsApp con código de país, solo dígitos (+52 1 669 253 4791). */
+const WHATSAPP_NUMERO = "5216692534791";
 
 /* URL del perfil de LinkedIn. */
 const LINKEDIN_URL = "https://www.linkedin.com/in/alejandro-loaiza/";
