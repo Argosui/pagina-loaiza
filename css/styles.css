@@ -1167,6 +1167,38 @@ body::after {
   }
 }
 
+/* Móvil y tablet: la foto va arriba, completa y nítida; el texto debajo, sobre el carbón */
+@media (max-width: 900px) {
+  .hero, .hero--interna, .hero--frase, .hero--servicios {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--header-h) 0 64px;
+  }
+  .hero .hero-foto, .hero--inicio .hero-foto {
+    position: relative;
+    top: 0; right: auto;
+    width: 100%;
+    height: auto;
+    max-height: 62svh;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 1;
+    filter: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+  /* Servicios: foto horizontal, centrada en Loaiza */
+  .hero--servicios .hero-foto { object-position: 72% center; }
+  /* El texto va debajo de la foto, sin taparla */
+  .hero .contenedor, .hero--servicios .contenedor { margin-top: 12px; }
+  .hero::after { display: none; }
+  /* Sobre mí: la frase fluye como un párrafo en lugar de cortar renglón por renglón */
+  .hero h1 .linea { display: inline; }
+}
+
 /* ---------- Botones ---------- */
 
 .btn {
