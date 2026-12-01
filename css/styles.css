@@ -553,7 +553,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 /* ---------- Propuesta: texto centrado ---------- */
 
 .intro { padding: clamp(40px, 5vw, 72px) 0; }
-.intro .apertura { max-width: 34em; margin: 0 auto; text-align: center; text-wrap: balance; }
 
 /* ---------- Frases: carrusel de fotos y tres frases ---------- */
 
@@ -697,7 +696,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 .etapa-pais .bandera { flex: none; width: 36px; height: 24px; margin-top: 2px; box-shadow: 0 0 0 1px var(--linea-oscura); }
 .etapa-pais { gap: 14px; }
 .etapa-pais h3 { font-family: var(--f-marca); font-weight: 700; font-size: clamp(20px, 2vw, 26px); letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
-.hoteles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px; }
+.hoteles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 2px; }
 .hotel { background: var(--carbon-2); padding: 18px 20px; border-top: 3px solid var(--cobre); display: flex; flex-direction: column; gap: 4px; }
 /* La marca va como texto hasta tener los logos oficiales: un <img class="logo-hotel"> la reemplaza */
 .hotel .marca { font-family: var(--f-marca); font-weight: 700; font-size: 17px; letter-spacing: .06em; line-height: 1.25; color: var(--marfil); }
@@ -1233,22 +1232,39 @@ body::after {
 }
 .numero .cifra { text-shadow: 0 1px 0 rgba(255, 255, 255, .6); }
 
-/* ---------- Propuesta: cita enmarcada por las L ---------- */
+/* ---------- Propuesta: título y párrafo en dos columnas, enmarcados por las L ---------- */
 
-.intro .apertura {
+.propuesta {
   position: relative;
-  padding: clamp(28px, 4vw, 52px) clamp(20px, 4vw, 56px);
-  font-size: clamp(18px, 1.8vw, 23px);
-  line-height: 1.6;
+  display: grid; grid-template-columns: 1.25fr 1fr; align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding: clamp(36px, 4.6vw, 64px) clamp(24px, 4.6vw, 64px);
 }
-.intro .apertura::before,
-.intro .apertura::after {
+.propuesta::before,
+.propuesta::after {
   content: "";
   position: absolute;
-  width: 46px; height: 46px;
+  width: 64px; height: 64px;
+  pointer-events: none;
 }
-.intro .apertura::before { left: 0; top: 0; border-left: 3px solid var(--carbon); border-top: 3px solid var(--carbon); }
-.intro .apertura::after { right: 0; bottom: 0; border-right: 3px solid var(--cobre); border-bottom: 3px solid var(--cobre); }
+.propuesta::before { left: 0; top: 0; border-left: 3px solid var(--carbon); border-top: 3px solid var(--carbon); }
+.propuesta::after { right: 0; bottom: 0; border-right: 3px solid var(--cobre); border-bottom: 3px solid var(--cobre); }
+.propuesta h2 {
+  font-family: var(--f-voz); font-weight: 500;
+  font-size: clamp(25px, 2.7vw, 37px); line-height: 1.28; letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.propuesta em { display: block; font-style: normal; color: var(--cobre); }
+.propuesta p {
+  margin: 0; padding-left: clamp(24px, 3vw, 40px);
+  border-left: 2px solid var(--cobre);
+  font-family: var(--f-voz); font-size: clamp(17px, 1.4vw, 19px); line-height: 1.75;
+  text-wrap: pretty;
+}
+@media (max-width: 860px) {
+  .propuesta { grid-template-columns: 1fr; gap: 24px; }
+  .propuesta p { padding: 22px 0 0; border-left: 0; border-top: 2px solid var(--cobre); }
+}
 
 /* ---------- Tarjetas y bloques sobre carbón ---------- */
 
