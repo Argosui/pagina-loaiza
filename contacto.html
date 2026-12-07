@@ -60,7 +60,9 @@
         <h1 class="titulo subrayado">Conversemos</h1>
         <p class="subtitulo">¿Dónde le duele a tu hotel?</p>
         <p class="form-intro">Cuéntame qué está pasando. Podemos explorar juntos si necesitas revisar costos, ingresos o el funcionamiento integral de tu operación.</p>
-        <form class="formulario" data-form-contacto novalidate>
+        <form class="formulario" data-form-contacto action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="d7ae0869-b95f-454e-b37d-0eb12c1f81a6">
+          <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="campos-2">
             <div class="campo">
               <label for="f-nombre">Nombre y apellido <span class="req" aria-hidden="true">*</span></label>
@@ -120,6 +122,7 @@
             <span>Acepto que estos datos se utilicen para responder mi solicitud, sujeto al aviso de privacidad vigente.</span>
           </label>
           <p class="form-error" role="alert" hidden>Por favor completa los campos obligatorios (*) con un correo válido y acepta el uso de tus datos.</p>
+          <p class="form-error form-error-envio" role="alert" hidden>No pudimos enviar tu mensaje. Inténtalo de nuevo en unos minutos o escríbeme por WhatsApp.</p>
           <button type="submit" class="btn">Enviar</button>
         </form>
         <div class="form-gracias" role="status" tabindex="-1" hidden>

@@ -199,12 +199,17 @@ document.addEventListener("DOMContentLoaded", () => {
   // Formulario "Conversemos": valida y muestra el mensaje de gracias en lugar del formulario
   const form = document.querySelector("[data-form-contacto]");
   if (form) {
-    const aviso = form.querySelector(".form-error");
+    const aviso = form.querySelector(".form-error:not(.form-error-envio)");
+    const avisoEnvio = form.querySelector(".form-error-envio");
+    const boton = form.querySelector("button[type=submit]");
     const gracias = document.querySelector(".form-gracias");
-    form.addEventListener("submit", (ev) => {
+    let enviando = false;
+    form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
+      if (enviando) return;
+      avisoEnvio.hidden = true;
       let valido = true;
-      form.querySelectorAll("input, textarea, select").forEach((campo) => {
+      form.querySelectorAll("input:not([type=hidden]):not(.botcheck), textarea, select").forEach((campo) => {
         if (campo.matches("input:not([type=checkbox]), textarea")) campo.value = campo.value.trim();
         const ok = campo.checkValidity();
         campo.setAttribute("aria-invalid", ok ? "false" : "true");
@@ -212,6 +217,48 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       aviso.hidden = valido;
       if (!valido) return;
+
+      const d = new FormData(form);
+      const valor = (k) => (d.get(k) || "").toString().trim() || "—";
+      const datos = {
+        access_key: d.get("access_key"),
+        botcheck: d.get("botcheck") ? true : "",
+        subject: `Nuevo contacto web: ${valor("nombre")} – ${valor("hotel")}`,
+        from_name: "Web Loaiza",
+        replyto: valor("correo"),
+        "Nombre": valor("nombre"),
+        "Correo": valor("correo"),
+        "Teléfono / WhatsApp": valor("telefono"),
+        "Cargo": valor("cargo"),
+        "Hotel / empresa": valor("hotel"),
+        "País o región": valor("pais"),
+        "Habitaciones": valor("habitaciones"),
+        "Servicio de interés": valor("servicio"),
+        "Cuándo empezar": valor("inicio"),
+        "Mensaje": valor("mensaje"),
+      };
+
+      enviando = true;
+      const textoBoton = boton.textContent;
+      boton.disabled = true;
+      boton.textContent = "Enviando…";
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(datos),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) throw new Error(json.message || res.status);
+      } catch (err) {
+        avisoEnvio.hidden = false;
+        return;
+      } finally {
+        enviando = false;
+        boton.disabled = false;
+        boton.textContent = textoBoton;
+      }
+
       form.reset();
       form.hidden = true;
       gracias.hidden = false;
