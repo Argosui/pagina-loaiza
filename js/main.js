@@ -219,24 +219,42 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!valido) return;
 
       const d = new FormData(form);
-      const valor = (k) => (d.get(k) || "").toString().trim() || "—";
+      const valor = (k) => (d.get(k) || "").toString().trim();
+      const nombre = valor("nombre");
+      const hotel = valor("hotel");
+      const pais = valor("pais");
+      const servicio = valor("servicio");
+      const telefono = valor("telefono");
+      const habitaciones = valor("habitaciones");
+      const inicio = valor("inicio");
+      const digitos = telefono.replace(/\D/g, "");
+      const fecha = new Date().toLocaleString("es-MX", { dateStyle: "long", timeStyle: "short" });
+
+      const resumen =
+        `${nombre} (${valor("cargo")}) de ${hotel}, ${pais}` +
+        (habitaciones ? `, un hotel de ${habitaciones} habitaciones,` : "") +
+        ` quiere saber más sobre «${servicio}»` +
+        (inicio ? ` y quiere empezar: ${inicio.toLowerCase()}.` : ".");
+
       const datos = {
         access_key: d.get("access_key"),
         botcheck: d.get("botcheck") ? true : "",
-        subject: `Nuevo contacto web: ${valor("nombre")} – ${valor("hotel")}`,
-        from_name: "Web Loaiza",
+        subject: `Nueva solicitud: ${servicio} · ${hotel} (${pais})`,
+        from_name: "Página web · Loaiza Estratega Hotelero",
         replyto: valor("correo"),
-        "Nombre": valor("nombre"),
-        "Correo": valor("correo"),
-        "Teléfono / WhatsApp": valor("telefono"),
-        "Cargo": valor("cargo"),
-        "Hotel / empresa": valor("hotel"),
-        "País o región": valor("pais"),
-        "Habitaciones": valor("habitaciones"),
-        "Servicio de interés": valor("servicio"),
-        "Cuándo empezar": valor("inicio"),
-        "Mensaje": valor("mensaje"),
+        "📌 Resumen": resumen,
+        "💬 Lo que le preocupa": valor("mensaje"),
+        "👤 Nombre": nombre,
+        "🧑‍💼 Cargo": valor("cargo"),
+        "✉️ Correo (responde a este correo para contestarle)": valor("correo"),
       };
+      if (telefono) datos["📱 Teléfono / WhatsApp"] = digitos.length >= 8 ? `${telefono} · https://wa.me/${digitos}` : telefono;
+      datos["🏨 Hotel / empresa"] = hotel;
+      datos["🌎 País o región"] = pais;
+      if (habitaciones) datos["🛏️ Habitaciones"] = habitaciones;
+      datos["🎯 Servicio de interés"] = servicio;
+      if (inicio) datos["🗓️ Cuándo quiere empezar"] = inicio;
+      datos["🕒 Recibido"] = fecha;
 
       enviando = true;
       const textoBoton = boton.textContent;
